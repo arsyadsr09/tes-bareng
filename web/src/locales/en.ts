@@ -1288,6 +1288,7 @@ export const en: Record<Keys, string> = {
   coh_ring_legend_progress: "Opted in / using",
   coh_ring_legend_done: "Feedback sent or verified",
   coh_ring_legend_behind: "Behind schedule",
+  coh_ring_legend_left: "Left",
   coh_ring_focus: "Draw assignments for {name}",
   coh_ring_focus_stats: "{assigned} assigned · {done} with feedback · {behind} behind",
   coh_ring_clear_focus: "Clear",

@@ -1287,6 +1287,7 @@ export const id = {
   coh_ring_legend_progress: "Sudah opt-in / memakai",
   coh_ring_legend_done: "Feedback terkirim atau terverifikasi",
   coh_ring_legend_behind: "Tertinggal",
+  coh_ring_legend_left: "Keluar",
   coh_ring_focus: "Gambar penugasan {name}",
   coh_ring_focus_stats: "{assigned} ditugaskan · {done} sudah feedback · {behind} tertinggal",
   coh_ring_clear_focus: "Hapus",

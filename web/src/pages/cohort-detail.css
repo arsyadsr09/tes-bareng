@@ -43,8 +43,21 @@
   animation: coh-tie-draw 420ms var(--ease) forwards;
   animation-delay: calc(var(--j, 0) * 45ms);
 }
-.coh-ring.is-drawn .coh-tie.is-lit { stroke-dashoffset: 0; animation: none; }
-.coh-tie--pending { stroke: var(--muted); }
+.coh-ring.is-drawn .coh-tie.is-lit:not(.coh-tie--pending) { stroke-dashoffset: 0; animation: none; }
+.coh-tie--pending { stroke: var(--muted); stroke-linecap: butt; }
+/* Legend ↔ graph: dashed = not opted in. Butt caps + wider gaps so thick strokes don’t look solid. */
+.coh-graph-panel.is-in .coh-tie.is-base.coh-tie--pending,
+.coh-graph-panel.is-in .coh-tie.is-dim.coh-tie--pending {
+  stroke-dasharray: 0.07 0.06;
+  stroke-dashoffset: 0;
+}
+.coh-tie.is-lit.coh-tie--pending {
+  stroke-dasharray: 0.07 0.06;
+  stroke-dashoffset: 0;
+  stroke-linecap: butt;
+  animation: coh-tie-fade 280ms var(--ease) forwards;
+  animation-delay: calc(var(--j, 0) * 45ms);
+}
 .coh-tie--progress { stroke: var(--langit); }
 .coh-tie--done { stroke: var(--pandan); }
 .coh-tie--behind { stroke: var(--cabai); stroke-width: 3; }
@@ -55,6 +68,10 @@
 @keyframes coh-tie-draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
+}
+@keyframes coh-tie-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .coh-nstamp {
@@ -117,10 +134,12 @@
   display: inline-block; width: 18px; height: 0;
   border-top: 3px solid var(--muted); flex-shrink: 0;
 }
-.coh-lg-pending { border-top-style: dashed; }
-.coh-lg-progress { border-top-color: var(--langit); }
-.coh-lg-done { border-top-color: var(--pandan); }
-.coh-lg-behind { border-top-color: var(--cabai); }
+.coh-lg-pending { border-top-style: dashed; border-top-color: var(--muted); }
+.coh-lg-progress { border-top-style: solid; border-top-color: var(--langit); }
+.coh-lg-done { border-top-style: solid; border-top-color: var(--pandan); }
+.coh-lg-behind { border-top-style: solid; border-top-color: var(--cabai); border-top-width: 3.5px; }
+/* Solid muted (vs dashed pending) — matches .coh-tie--left */
+.coh-lg-left { border-top-style: solid; border-top-color: var(--muted); opacity: 0.55; }
 .coh-ring-focus {
   margin: 0; text-align: center; max-width: 48ch;
   opacity: 0; transform: translateY(6px);

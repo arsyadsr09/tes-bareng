@@ -70,10 +70,14 @@ function initials(name: string): string {
 type EdgeKind = 'pending' | 'progress' | 'done' | 'left' | 'reassigned' | 'behind'
 
 function edgeKind(s: AssignmentStatus): EdgeKind {
-  if (s.isBehind && s.cell !== 'reassigned' && s.cell !== 'left') return 'behind'
+  // Legend order: not-opted dashed, then done/progress, then behind for
+  // opted-in work still late. Feedback already sent stays green even if
+  // another milestone still counts as behind.
   if (s.cell === 'reassigned') return 'reassigned'
   if (s.cell === 'left') return 'left'
+  if (s.cell === 'not_joined') return 'pending'
   if (s.cell === 'feedback_sent' || s.cell === 'feedback_verified') return 'done'
+  if (s.isBehind) return 'behind'
   if (s.cell === 'opted_in' || s.cell === 'used') return 'progress'
   return 'pending'
 }
@@ -273,7 +277,16 @@ function AssignmentRing({
     [ties, focus],
   )
   const focusDone = focusTies.filter((x) => x.kind === 'done').length
-  const focusBehind = focusTies.filter((x) => x.kind === 'behind').length
+  const focusBehind = useMemo(() => {
+    if (!focus) return 0
+    return status.filter(
+      (s) =>
+        s.testerId === focus &&
+        s.isBehind &&
+        s.cell !== 'reassigned' &&
+        s.cell !== 'left',
+    ).length
+  }, [status, focus])
 
   /** Feedback sent or verified on every assigned app still in play (excludes Left). */
   const jobDone = useMemo(() => {
@@ -431,6 +444,7 @@ function AssignmentRing({
         <span><i className="coh-lg-line coh-lg-progress" aria-hidden="true" />{t('coh_ring_legend_progress')}</span>
         <span><i className="coh-lg-line coh-lg-done" aria-hidden="true" />{t('coh_ring_legend_done')}</span>
         <span><i className="coh-lg-line coh-lg-behind" aria-hidden="true" />{t('coh_ring_legend_behind')}</span>
+        <span><i className="coh-lg-line coh-lg-left" aria-hidden="true" />{t('coh_ring_legend_left')}</span>
         <span><i className="coh-lg-ok" aria-hidden="true">✓</i>{t('coh_ring_legend_complete')}</span>
       </figcaption>
       {!forming && (
